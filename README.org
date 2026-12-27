@@ -23,6 +23,13 @@ At the Lisp prompt, load the system:
 (asdf:load-system "autolith-protocol")
 #+end_src
 
+* Read model context limits
+
+Call =:status= with an optional =:model= and =:provider= to request the
+context limits for a model selection from the server. The server returns
+=:model-context= with =:window= and =:compaction-limit= in tokens. This query
+does not change a channel or require a subscription.
+
 * Watch a channel
 
 Use the port from the endpoint record of a running world server. Pass the

@@ -107,7 +107,7 @@
     (:operation-status (:operation-id) () nil (:lane :control))
     (:open () (:directory :channel :permission-mode :launch :new-p
                :mcp-servers :inbox-p :latest-p :switch-p) t (:sensitive-p t))
-    (:status () () nil (:lane :query))
+    (:status () (:model :provider) nil (:lane :query))
     (:close (:channel-id) () t)
     (:pause (:channel-id) () t)
     (:resume (:channel-id) () t)

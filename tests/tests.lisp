@@ -61,6 +61,17 @@
       '(:status :deleted :source "source" :target "source" :operation-id "scope:2"))
      "Delete results accept the current channel target.")))
 
+(defun protocol-test-status-model-context ()
+  "Test that status accepts optional model selection without a mutation identity."
+  (dolist (packet '((:status :id 1)
+                    (:status :id 2 :model "example")
+                    (:status :id 3 :model "example" :provider "custom")))
+    (test-assert
+     (handler-case
+         (progn (autolith-protocol::world-mux--request-fields packet) t)
+       (autolith-protocol:world-mux-request-error () nil))
+     "Status accepts a read-only query with an optional model and provider.")))
+
 (defun protocol-test-image-content-schema ()
   "Test the image-content query declaration and request boundary."
   (test-assert
@@ -106,6 +117,7 @@
   (setf *test-count* 0)
   (protocol-test-channel-deletion-validation)
   (protocol-test-image-content-schema)
+  (protocol-test-status-model-context)
   (test-assert (handler-case (autolith-protocol:world-frame-decode (make-array 0 :element-type '(unsigned-byte 8)))
                  (autolith-protocol:world-frame-error (condition)
                    (eq ':truncated (autolith-protocol:world-frame-error-reason condition))))
