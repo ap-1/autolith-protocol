@@ -90,7 +90,7 @@
     (:jobs () (:cursor :limit) nil (:lane :query :input-required-p nil))
     (:job-cancel (:job-id) () t (:lane :control :server-control-p t :ledger-control-p t))
     (:image-content (:image-id) (:offset :limit) nil (:lane :query :input-required-p nil))
-    (:upload (:content) (:name :mime :resource-id :offset :more-p) t (:sensitive-p t)))
+    (:upload (:content) (:kind :name :mime :resource-id :offset :more-p) t (:sensitive-p t)))
   "Application method declarations in the same format as *WORLD-MUX-WORLD-METHODS*.")
 
 (defparameter *application-interaction-kinds* '(:approval :restart)
